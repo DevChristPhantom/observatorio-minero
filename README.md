@@ -123,7 +123,7 @@ data/marts/    Capa gold exportada (lo único de data/ que se versiona)
 - El hierro y el molibdeno no tienen una serie de precio en la API del BCRP, por lo que no se valorizan.
 - El MINEM publica los accidentes mortales hasta 2024. Las fatalidades del ranking se muestran solo para los años en que coinciden ambas fuentes.
 - Si el MINEM cambia el formato de un archivo, el contrato de datos detiene el pipeline: es intencional. Basta con agregar el nuevo sinónimo de columna en `extractores.py`.
-- No está comprobado que gob.pe acepte descargas desde los servidores de GitHub. Si el workflow falla por acceso, se puede ejecutar el pipeline localmente y subir `data/marts`.
+- La actualización automática se probó en GitHub Actions el 2026-12-03 (descarga desde gob.pe y BCRP, pruebas y dbt build completos). Si algún mes gob.pe rechaza la descarga, se puede ejecutar el pipeline localmente y subir `data/marts`.
 
 ## Próximos pasos
 
