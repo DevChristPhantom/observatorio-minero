@@ -1,0 +1,8 @@
+observatorio_minero:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      # Ruta relativa a la raíz del proyecto (el pipeline ejecuta dbt desde ahí)
+      path: "{{ env_var('OBS_DATA', 'data') }}/observatorio.duckdb"
+      threads: 4

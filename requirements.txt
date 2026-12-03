@@ -1,0 +1,19 @@
+# Extracción
+requests>=2.32
+openpyxl>=3.1
+xlrd>=2.0
+py7zr>=0.22
+pandas>=2.2
+pyarrow>=17
+pandera>=0.24
+# Transformación
+duckdb>=1.2
+dbt-core>=1.10
+dbt-duckdb>=1.9
+# Orquestación
+prefect>=3.4
+# Dashboard
+streamlit>=1.45
+plotly>=6.0
+# Pruebas
+pytest>=8

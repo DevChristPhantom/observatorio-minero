@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+# Archivos descargados y bases intermedias (se regeneran con el pipeline)
+data/raw/
+data/bronze/
+data/*.duckdb
+data/*.duckdb.wal
+# Artefactos de dbt
+transform/target/
+transform/dbt_packages/
+transform/logs/
+logs/

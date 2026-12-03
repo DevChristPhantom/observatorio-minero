@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: dim_titular
+    description: Titulares mineros (una fila por razón social normalizada).
+    columns:
+      - name: titular_id
+        data_tests: [unique, not_null]
+      - name: titular
+        data_tests: [not_null]
+
+  - name: dim_unidad_minera
+    description: Unidades mineras con su ubicación (departamento, provincia, distrito).
+    columns:
+      - name: unidad_minera_id
+        data_tests: [unique, not_null]
+      - name: titular_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_titular'), field: titular_id}}
+      - name: departamento
+        data_tests: [not_null]
+
+  - name: fct_produccion_mensual
+    description: Producción minera mensual (etapa de concentración) valorizada a precio internacional.
+    columns:
+      - name: produccion_id
+        data_tests: [unique, not_null]
+      - name: unidad_minera_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_unidad_minera'), field: unidad_minera_id}}
+      - name: mineral
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [cobre, oro, plata, zinc, plomo, hierro, estano, molibdeno, arsenico,
+                         bismuto, cadmio, manganeso, magnesio, selenio, tungsteno, antimonio, indio, telurio]
+      - name: unidad
+        data_tests:
+          - accepted_values: {arguments: {values: [t, g, kg]}}
+      - name: cantidad
+        data_tests: [not_null, no_negativo]
+
+  - name: fct_accidentes_mortales
+    description: Accidentes mortales en minería (sin datos personales).
+    columns:
+      - name: accidente_id
+        data_tests: [unique, not_null]
+      - name: victimas
+        data_tests: [not_null, no_negativo]
+      - name: tipo_empresa
+        data_tests:
+          - accepted_values: {arguments: {values: ['Titular minero', 'Contratista minero', 'Empresa conexa']}}
+      - name: fecha_accidente
+        data_tests:
+          - not_null: {config: {severity: warn}}
+
+  - name: fct_precios_mensual
+    columns:
+      - name: precio_usd_por_unidad
+        data_tests: [not_null, no_negativo]
+
+  - name: mart_conciliacion_bem
+    description: Diferencia entre la suma por unidad minera y la cifra nacional oficial del BEM.
+
+  - name: mart_titular_anual
+    columns:
+      - name: ranking_valor
+        data_tests: [not_null]
+
+  - name: mart_departamento_mensual
+  - name: mart_produccion_nacional_anual

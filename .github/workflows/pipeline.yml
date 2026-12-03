@@ -1,0 +1,39 @@
+name: Actualizar datos
+
+on:
+  schedule:
+    - cron: "0 12 10 * *"   # día 10 de cada mes (el MINEM publica a inicios de mes)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  etl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Pruebas de los extractores
+        run: pytest -q
+      - name: Pipeline ETL (extracción + dbt build + exportación)
+        env:
+          PREFECT_LOGGING_LEVEL: INFO
+        run: python -m pipeline.flujo --refrescar
+      - name: Publicar los marts actualizados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/marts
+          git diff --cached --quiet || git commit -m "Datos: actualización mensual automática"
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dbt-artifacts
+          path: transform/target/run_results.json

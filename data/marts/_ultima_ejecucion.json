@@ -1,0 +1,79 @@
+{
+  "extraccion": [
+    {
+      "fuente": "produccion_minera",
+      "filas": 54414,
+      "archivos": [
+        "Producción Metálica Ene - Dic 2024.xlsx",
+        "Producción Minera Ene - Dic 2025.xlsx",
+        "Producción metálica Ene - Dic 2022.xlsx",
+        "Producción metálica Ene - Dic 2023.xlsx",
+        "Producción metálica Ene - Set 2026.xlsx",
+        "Producción metálica Enero-Diciembre 2021.xlsx"
+      ]
+    },
+    {
+      "fuente": "bem_produccion_nacional",
+      "filas": 338,
+      "archivos": [
+        "7779621-bem-diciembre-2025-excel-de-anexos.xlsx"
+      ]
+    },
+    {
+      "fuente": "empleo_minero",
+      "filas": 2025,
+      "archivos": [
+        "4291678-empleo-2020-a-setiembre-2026.xlsx"
+      ]
+    },
+    {
+      "fuente": "accidentes_mortales",
+      "filas": 702,
+      "archivos": [
+        "4646331-fax-coyuntural_2024.xls",
+        "Fax_2006.xls",
+        "Fax_2007.xls",
+        "Fax_2008.xls",
+        "Fax_2009.xls",
+        "Fax_2010.xls",
+        "Fax_2011.xls",
+        "Fax_2012.xls",
+        "Fax_2013.xls",
+        "Fax_2014.xls",
+        "Fax_2015.xls",
+        "Fax_2016.xls",
+        "Fax_2017.xls",
+        "Fax_2018.xls",
+        "Fax_2019.xls",
+        "Fax_2020.xlsx",
+        "Fax_2021.xlsx",
+        "Fax_2022.xlsx",
+        "Fax_2023.xlsx"
+      ]
+    },
+    {
+      "fuente": "series_bcrp",
+      "filas": 574,
+      "archivos": [
+        "api.bcrp"
+      ]
+    }
+  ],
+  "dbt": {
+    "success": 16,
+    "pass": 27,
+    "warn": 1
+  },
+  "marts": [
+    "dim_titular",
+    "dim_unidad_minera",
+    "fct_accidentes_mortales",
+    "fct_precios_mensual",
+    "fct_produccion_mensual",
+    "mart_conciliacion_bem",
+    "mart_departamento_mensual",
+    "mart_produccion_nacional_anual",
+    "mart_titular_anual"
+  ],
+  "ejecutado_en": "2026-12-03T17:28:11+00:00"
+}

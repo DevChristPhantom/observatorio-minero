@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Parquet generados por los extractores de Python (pipeline/extractores.py).
+    meta:
+      external_location: "read_parquet('{{ env_var('OBS_DATA', 'data') }}/bronze/{name}.parquet')"
+    tables:
+      - name: produccion_minera
+        description: Producción metálica mensual por mineral, titular y unidad minera (MINEM, ESTAMIN).
+        columns:
+          - name: cantidad
+            data_tests: [not_null]
+      - name: bem_produccion_nacional
+        description: Tabla 01 del Boletín Estadístico Minero (serie nacional anual desde 2000).
+      - name: empleo_minero
+        description: Empleo directo mensual por departamento (MINEM).
+      - name: accidentes_mortales
+        description: >
+          Fax coyuntural de accidentes mortales (MINEM). Una fila por accidente.
+          Los nombres de las víctimas se eliminan en la extracción.
+      - name: series_bcrp
+        description: Cotizaciones internacionales de metales y tipo de cambio (BCRP, promedio mensual).
