@@ -53,7 +53,7 @@
     },
     {
       "fuente": "series_bcrp",
-      "filas": 574,
+      "filas": 581,
       "archivos": [
         "api.bcrp"
       ]
@@ -75,5 +75,5 @@
     "mart_produccion_nacional_anual",
     "mart_titular_anual"
   ],
-  "ejecutado_en": "2026-12-03T17:57:34+00:00"
+  "ejecutado_en": "2026-12-11T05:30:14+00:00"
 }
